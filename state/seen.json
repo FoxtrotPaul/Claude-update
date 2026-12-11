@@ -1,7 +1,26 @@
 {
- "authors": {},
+ "authors": {
+  "web:damoang.net": [
+   [
+    "5HnLEzhtDQ",
+    "2026-12-11T17:10:09+00:00"
+   ]
+  ],
+  "web:hey.xyz": [
+   [
+    "gye41wHQQ",
+    "2026-12-11T17:10:09+00:00"
+   ]
+  ],
+  "web:njump.me": [
+   [
+    "5xOO_vw_oA",
+    "2026-12-11T17:10:09+00:00"
+   ]
+  ]
+ },
  "cursors": {},
- "hb": "2026-12-04T07:47:49+00:00",
+ "hb": "2026-12-11T17:07:02+00:00",
  "health": {
   "exa": {
    "alerted": false,
@@ -25,6 +44,21 @@
   }
  },
  "seen": {
+  "4RxPH_LhSQ": {
+   "s": "web",
+   "st": "suppressed:bulk-poster",
+   "t": "2026-12-11T17:10:09+00:00"
+  },
+  "5HnLEzhtDQ": {
+   "s": "web",
+   "st": "alerted",
+   "t": "2026-12-11T17:10:09+00:00"
+  },
+  "5xOO_vw_oA": {
+   "s": "web",
+   "st": "alerted",
+   "t": "2026-12-11T17:10:09+00:00"
+  },
   "8VjA5wRQVA": {
    "s": "web",
    "st": "alerted",
@@ -35,10 +69,30 @@
    "st": "alerted",
    "t": "2026-12-05T21:35:40+00:00"
   },
+  "JA7cr1hPCA": {
+   "s": "web",
+   "st": "suppressed:bulk-poster",
+   "t": "2026-12-11T17:10:09+00:00"
+  },
+  "OjzOSZXcAA": {
+   "s": "web",
+   "st": "suppressed:bulk-poster",
+   "t": "2026-12-11T17:10:09+00:00"
+  },
+  "TScA_nUO-Q": {
+   "s": "web",
+   "st": "suppressed:bulk-poster",
+   "t": "2026-12-11T17:10:09+00:00"
+  },
   "Vyinvvdnwg": {
    "s": "web",
    "st": "alerted",
    "t": "2026-12-08T20:50:45+00:00"
+  },
+  "gye41wHQQ": {
+   "s": "web",
+   "st": "alerted",
+   "t": "2026-12-11T17:10:09+00:00"
   },
   "iGjsM4PlYg": {
    "s": "web",
@@ -49,6 +103,11 @@
    "s": "web",
    "st": "alerted",
    "t": "2026-12-01T11:46:34+00:00"
+  },
+  "wdXqpLRD4A": {
+   "s": "web",
+   "st": "suppressed:bulk-poster",
+   "t": "2026-12-11T17:10:09+00:00"
   }
  }
 }
