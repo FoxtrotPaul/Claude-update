@@ -1,5 +1,17 @@
 {
  "authors": {
+  "web:mamutovo.cz": [
+   [
+    "RWa2bgZqVg",
+    "2026-12-18T18:46:56+00:00"
+   ]
+  ],
+  "web:www.r10.net": [
+   [
+    "Pj0mlydxrA",
+    "2026-12-18T18:46:56+00:00"
+   ]
+  ],
   "web:www.youtube.com": [
    [
     "JAE_IsbiBg",
@@ -8,7 +20,7 @@
   ]
  },
  "cursors": {},
- "hb": "2026-12-11T17:07:02+00:00",
+ "hb": "2026-12-18T18:46:56+00:00",
  "health": {
   "exa": {
    "alerted": false,
@@ -101,6 +113,16 @@
    "s": "web",
    "st": "suppressed:bulk-poster",
    "t": "2026-12-11T17:10:09+00:00"
+  },
+  "Pj0mlydxrA": {
+   "s": "web",
+   "st": "alerted",
+   "t": "2026-12-18T18:46:56+00:00"
+  },
+  "RWa2bgZqVg": {
+   "s": "web",
+   "st": "alerted",
+   "t": "2026-12-18T18:46:56+00:00"
   },
   "TScA_nUO-Q": {
    "s": "web",
