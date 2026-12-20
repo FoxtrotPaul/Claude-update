@@ -11,10 +11,12 @@ Watches public sources for fresh `https://claude.ai/referral/<code>` (Guest Pass
 | Reddit | Free, no key | On by default. Reddit often blocks datacenter IPs (GitHub Actions). Run `--check` to see. OAuth needs Reddit approval now |
 | Bluesky | Free account | Search needs login; use an **app password** |
 | X official API | **Pay-per-use, no free tier** (since Feb 2026), ~$0.005 per post read | We use `since_id`, so you pay only for *new* matches, with a daily cap (default 100 reads = $0.50/day max) |
-| X via twitterapi.io | ~$0.15 per 1K tweets, small free trial credit | Experimental |
+| X via Blipbird | Paid per post returned, including repeats | Experimental, opt-in |
 | Threads official search | Free | Only searches *your own* posts until Meta approves `threads_keyword_search` |
 | Exa web search | $10 free credit/month (~2,500 Lite searches) | Optional; default polling ~58 searches/day |
 | Any RSS (e.g. Google Alerts) | Free | Slow (hours), but catches the open web |
+
+[TwitterAPI.io](https://twitterapi.io/) shut down on 2026-12-19. For local third-party X monitoring set `X_3P_PROVIDER=blipbird` and `BLIPBIRD_API_KEY`. An official `X_BEARER_TOKEN` still takes precedence. The monitor reads one Latest page per poll (minimum interval 180 seconds), including during `--check`. The official daily cap does **not** apply to third-party reads. Unset the selector and both third-party keys to disable them. For Actions, the two new variables would need to be mapped explicitly in your own workflow. The bundled workflow is unchanged.
 
 ## Spam / fake-link protection
 
