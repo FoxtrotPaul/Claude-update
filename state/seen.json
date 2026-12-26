@@ -1,5 +1,11 @@
 {
  "authors": {
+  "mastodon:mcgrummel": [
+   [
+    "h1MpujA-4g",
+    "2026-12-26T22:25:48+00:00"
+   ]
+  ],
   "web:www.r10.net": [
    [
     "41cFKMVXmw",
@@ -136,6 +142,11 @@
    "s": "web",
    "st": "alerted",
    "t": "2026-12-13T10:00:21+00:00"
+  },
+  "h1MpujA-4g": {
+   "s": "mastodon",
+   "st": "alerted",
+   "t": "2026-12-26T22:25:48+00:00"
   },
   "s0OO-YORWQ": {
    "s": "web",
