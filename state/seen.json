@@ -5,6 +5,18 @@
     "h1MpujA-4g",
     "2026-12-26T22:25:48+00:00"
    ]
+  ],
+  "web:www.r10.net": [
+   [
+    "1Sr978Al1g",
+    "2026-12-27T19:27:31+00:00"
+   ]
+  ],
+  "web:www.threads.com": [
+   [
+    "DbGLigVaMA",
+    "2026-12-27T19:27:31+00:00"
+   ]
   ]
  },
  "cursors": {},
@@ -32,6 +44,16 @@
   }
  },
  "seen": {
+  "1Sr978Al1g": {
+   "s": "web",
+   "st": "alerted",
+   "t": "2026-12-27T19:27:31+00:00"
+  },
+  "1Sr97ad": {
+   "s": "web",
+   "st": "implausible",
+   "t": "2026-12-27T19:27:31+00:00"
+  },
   "41cFKMVXmw": {
    "s": "web",
    "st": "alerted",
@@ -41,6 +63,11 @@
    "s": "web",
    "st": "suppressed:bulk-poster",
    "t": "2026-12-14T04:47:37+00:00"
+  },
+  "DbGLigVaMA": {
+   "s": "web",
+   "st": "alerted",
+   "t": "2026-12-27T19:27:31+00:00"
   },
   "JAE_IsbiBg": {
    "s": "web",
