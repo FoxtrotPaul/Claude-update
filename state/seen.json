@@ -13,7 +13,7 @@
   },
   "mastodon": {
    "alerted": false,
-   "fails": 1
+   "fails": 0
   },
   "reddit": {
    "alerted": true,
