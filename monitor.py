@@ -153,6 +153,8 @@ class Cfg:
     x_bearer: str | None = field(default_factory=lambda: env("X_BEARER_TOKEN"))
     x_query: str = field(default_factory=lambda: env("X_QUERY", 'url:"claude.ai/referral" -is:retweet'))
     x_max_reads_per_day: int = field(default_factory=lambda: int(env("X_MAX_READS_PER_DAY", "100")))
+    use_blipbird: bool = field(default_factory=lambda: env("X_3P_PROVIDER") == "blipbird")
+    blipbird_key: str | None = field(default_factory=lambda: env("BLIPBIRD_API_KEY"))
     twitterapi_key: str | None = field(default_factory=lambda: env("TWITTERAPI_IO_KEY"))
     threads_token: str | None = field(default_factory=lambda: env("THREADS_ACCESS_TOKEN"))
     exa_key: str | None = field(default_factory=lambda: env("EXA_API_KEY"))
@@ -343,12 +345,18 @@ def fetch_x_official(s: requests.Session, cfg: Cfg, state: dict) -> list[Post]:
     return out
 
 
-def fetch_x_twitterapi_io(s: requests.Session, cfg: Cfg, state: dict) -> list[Post]:
-    """EXPERIMENTAL third-party X search (twitterapi.io). Parsing is defensive: we regex the
+def fetch_x_third_party(s: requests.Session, cfg: Cfg, state: dict) -> list[Post]:
+    """EXPERIMENTAL third-party X search. Parsing is defensive: we regex the
     whole tweet JSON, so schema differences don't break link extraction."""
-    r = _get(s, "https://api.twitterapi.io/twitter/tweet/advanced_search",
+    host = "api.blipbird.com" if cfg.use_blipbird else "api.twitterapi.io"
+    key = cfg.blipbird_key if cfg.use_blipbird else cfg.twitterapi_key
+    if not key:
+        raise ValueError("BLIPBIRD_API_KEY required" if cfg.use_blipbird else "TWITTERAPI_IO_KEY required")
+    r = _get(s, f"https://{host}/twitter/tweet/advanced_search",
              params={"query": "claude.ai/referral", "queryType": "Latest"},
-             headers={"X-API-Key": cfg.twitterapi_key})
+             headers={"X-API-Key": key}, allow_redirects=False)
+    if r.status_code != 200:
+        raise RuntimeError(f"X search returned HTTP {r.status_code}")
     out: list[Post] = []
     for t in r.json().get("tweets", []) or []:
         author = (t.get("author") or {}).get("userName", "")
@@ -416,7 +424,7 @@ SOURCES = {
     "hn":       (lambda c: True, fetch_hn, 120),
     "mastodon": (lambda c: True, fetch_mastodon, 120),
     "x":        (lambda c: bool(c.x_bearer), fetch_x_official, 120),
-    "x_3p":     (lambda c: bool(c.twitterapi_key and not c.x_bearer), fetch_x_twitterapi_io, 180),
+    "x_3p":     (lambda c: bool((c.use_blipbird or c.twitterapi_key) and not c.x_bearer), fetch_x_third_party, 180),
     "threads":  (lambda c: bool(c.threads_token), fetch_threads, 120),
     "exa":      (lambda c: bool(c.exa_key), fetch_exa, 1500),   # ~58 searches/day => fits the free $10/mo
     "rss":      (lambda c: bool(c.extra_rss), fetch_rss, 300),

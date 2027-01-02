@@ -220,6 +220,36 @@ class Fetchers(unittest.TestCase):
         posts = m.fetch_mastodon(FakeSession({"mastodon.social": FakeResp(st)}), mkcfg(mastodon_tags=["claudeai"]))
         self.assertEqual(m.extract_codes(posts[0].blob), ["Ab3dEf9GhJ"])
 
+    def test_third_party_x_one_page_and_official_precedence(self):
+        enabled, fetch, _ = m.SOURCES["x_3p"]
+        cfg = mkcfg(use_blipbird=True, blipbird_key="test", twitterapi_key="old", x_bearer=None)
+
+        def page(kw):
+            self.assertEqual(kw["headers"], {"X-API-Key": "test"})
+            self.assertFalse(kw["allow_redirects"])
+            self.assertEqual(kw["params"], {"query": "claude.ai/referral", "queryType": "Latest"})
+            return FakeResp({"tweets": [{"id": "7", "author": {"userName": "alice"}}],
+                             "has_next_page": True, "next_cursor": "skip"})
+
+        sess = FakeSession({"https://api.blipbird.com/twitter/tweet/advanced_search": page})
+        self.assertTrue(enabled(cfg))
+        posts = fetch(sess, cfg, {})
+        self.assertEqual(posts[0].url, "https://x.com/alice/status/7")
+        self.assertEqual(len(sess.calls), 1)
+        cfg.x_bearer = "official"
+        self.assertFalse(enabled(cfg))
+
+    def test_third_party_x_no_credential_fallback(self):
+        cfg = mkcfg(use_blipbird=True, twitterapi_key="old", blipbird_key=None, x_bearer=None)
+        sess = FakeSession({"api.blipbird.com": FakeResp({}, 302)})
+        with self.assertRaisesRegex(ValueError, "BLIPBIRD_API_KEY"):
+            m.fetch_x_third_party(sess, cfg, {})
+        self.assertFalse(sess.calls)
+        cfg.blipbird_key = "test"
+        with self.assertRaisesRegex(RuntimeError, "302"):
+            m.fetch_x_third_party(sess, cfg, {})
+        self.assertEqual(len(sess.calls), 1)
+
     def test_x_since_id_cursor_and_cap(self):
         j = {"data": [{"id": "200", "text": "t", "author_id": "7", "created_at": "2026-11-19T11:55:00Z",
                        "entities": {"urls": [{"expanded_url": "https://claude.ai/referral/Ab3dEf9GhJ"}]}}],
